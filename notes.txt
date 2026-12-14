@@ -1,0 +1,53 @@
+// argv = argv + 1 ;
+
+// argv = argv + 1 * sizeof(*argv)
+// argv -> & first_pointer_to_the_first_arg ; fp -> & first-caracter
+// char *(*argv) -> & char (*argv) ; char *argv -> & first caracter ;
+
+// char *argv[] ; 
+// argv -> & first_ponter (argv[0]) ; argv[0] -> & first_caracter ;
+
+
+// ./a.out 1 2 3 
+the os is storing those arguments as an array of pointers to them
+
+what is the difference between #include "codexion.h" and #include <codexion.h>
+
+using double quotes : 
+the compiler searches in source file's directory first
+if not found search in the path -I directories
+if not found search in system directories
+
+using angle brackets :
+the compiler did not search in source file directories
+the compiler search in -I directories
+the compiler search in system directories
+
+
+// phases of compilation of c programm 
+
+preprocessing : include header file contents or the preprocessor directives , expands macros , remove comments
+compiling : compile but dont assemble or link , assembly code test.s
+assembling : assemble but dont link , object file .object
+linking : combine object files and required librairies into one executable programm 
+
+// this line is for preprocessing phase 
+how directives are 
+# number "filename" flags
+
+// macro define a piece of code or a set of instructions 
+
+
+difference between printf and fprintf : 
+printf print the output to the standard output stream
+fprintf print the output to the specified output stream
+
+
+Sys call is the bridge between user space and kernel space , so for example writing into the
+stdout which fd is 1 , is executed by the kernel
+
+stdout and stderr :
+
+stdout is line buffered and fully buffered 
+whereas stderr is unbuffered 
+
