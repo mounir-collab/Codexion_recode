@@ -1,30 +1,56 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codexion.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: manzar <manzar@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 18:42:38 by manzar            #+#    #+#             */
+/*   Updated: 2026/12/16 18:42:38 by manzar           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef CODEXION_H
-#define CODEXION_H
+# define CODEXION_H
 
-#include<stdio.h>
-#include<string.h>
+# include <stdio.h>
+# include <string.h>
 
-#define INT_MAX 2147483647
+# define INT_MAX 2147483647
+
+// struct of command line arguments
+
+typedef struct s_args
+{
+	int	number_of_coders;
+	int	time_to_burnout;
+	int	time_to_compile;
+	int	time_to_debug;
+	int	time_to_refactor;
+	int	number_of_compiled_required;
+	int	dongle_cooldown;
+	int	scheduler;
+
+}		t_args;
 
 // main parser
-int parse_arguments(int number_args , char **arguments);
+int		parse_arguments(int number_args, char **arguments,
+			t_args *st_arguments);
 
 // 5 functions
-int parse_number_coders(char *num_coders ) ;
-int parse_time_to_burnout(char *time_burnout) ;
-int parse_time_to_compile(char *time_compile) ;
-int parse_time_to_debug(char *time_debug) ;
-int parse_time_to_refactor(char *time_refactor) ;
+int		parse_number_coders(char *num_coders, t_args *st_arguments);
+int		parse_time_to_burnout(char *time_burnout, t_args *st_arguments);
+int		parse_time_to_compile(char *time_compile, t_args *st_arguments);
+int		parse_time_to_debug(char *time_debug, t_args *st_arguments);
+int		parse_time_to_refactor(char *time_refactor, t_args *st_arguments);
 
 // 3 functions
-int parse_number_compiles(char * number_compiles) ;
-int parse_dongle_cooldown(char *dongle_cooldown) ;
-int parse_scheduler(char *scheduler) ;
+int		parse_number_compiles(char *number_compiles, t_args *st_arguments);
+int		parse_dongle_cooldown(char *dongle_cooldown, t_args *st_arguments);
+int		parse_scheduler(char *scheduler, t_args *st_arguments);
 
 // utils of parsing
-int is_positive_number(char *arg) ;
-int ft_atoi(char *arg) ;
-
+int		is_positive_number(char *arg);
+int		ft_atoi(char *arg);
 
 #endif

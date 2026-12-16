@@ -48,6 +48,21 @@ stdout which fd is 1 , is executed by the kernel
 
 stdout and stderr :
 
-stdout is line buffered and fully buffered 
-whereas stderr is unbuffered 
+stdout is line buffered and fully buffered , so it flushs the buffer on the terminal
+when it find a new line or buffer is full or if the programm is finished or if using fflush 
+whereas stderr is unbuffered
 
+
+
+tty and pty 
+tty is an original teletype 
+pty is an pseudo teletype 
+when opening a teminal window there is a terminal emulator running  which rely on pts (kernel os functionality) which simulate the behavior of a terminal
+pts is a kernel functionality (sys call ) which create two ends the terminal emulator is connected to one end and the command is connected to another end
+why all that ? because we need terminal behavior : (line discipline ) -> (raw mode or cannonical mode (cooked) ) backspace and deleting also echoing 
+for the programm responsible for the reading and execution of the commands is shell 
+
+Why stdin and stdout and stderr print to the opened session of the terminal ?
+because 0 , 1 , 2 fds are symbolic link to the opened pseudo terminal
+
+// string litteral concatenation "" ""
