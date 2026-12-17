@@ -15,17 +15,18 @@
 int	main(int argc, char **argv)
 {
 	t_args	arguments;
+	t_simulation simulation ;
 
 	if (parse_arguments(argc - 1, argv + 1, &arguments))
 		return (1);
-	printf("number_of_coders is : %d \n", arguments.number_of_coders);
-	printf("time_to_burnout is : %d \n", arguments.time_to_burnout);
-	printf("time_to_compile is : %d \n", arguments.time_to_compile);
-	printf("time_to_debug is : %d \n", arguments.time_to_debug);
-	printf("time_to_refactor is : %d \n", arguments.time_to_refactor);
-	printf("number_of_compiles_required is : %d \n",
-		arguments.number_of_compiled_required);
-	printf("dongle_cooldown is : %d \n", arguments.dongle_cooldown);
-	printf("scheduler is : %d \n", arguments.scheduler);
+	
+
+	if (init_structs(&simulation , &arguments)) {
+		fprintf(stderr ,"Error happened at initializing of the structs \n");
+		return 1;
+	}
+	
+	// lauch simulation ;
+
 	return (0);
 }
